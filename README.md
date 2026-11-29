@@ -1,207 +1,249 @@
-# Handwritten Digit Recognition Using Machine Learning
+# Boston House Price Prediction
 
-**ShadowFox Machine Learning Internship — Beginner Level Task**
+**ShadowFox Beginner Machine Learning Task**  
+**Author:** Shreeraj Singh Bais
 
----
+## Overview
+A regression project using the Boston Housing CSV supplied for this task. It predicts the dataset's historical median-value target, `MEDV`.
 
-## Project Overview
-
-This project builds a complete machine learning pipeline that classifies handwritten digit images (0–9) using a **Support Vector Machine (SVM)** with an RBF kernel. The end-to-end workflow covers data loading, preprocessing, model training, evaluation, and visualization — all documented in a single Jupyter Notebook designed to be accessible to beginner ML students.
-
----
-
-## Internship Task Level
-
-| Field | Detail |
-|---|---|
-| Organisation | ShadowFox |
-| Task Level | Beginner |
-| Task | Image Classification – Handwritten Digit Recognition |
-
----
-
-## Objective
-
-> Train a supervised machine learning model that correctly identifies which digit (0–9) is represented in an 8×8 pixel grayscale image.
-
----
+> **Important:** `MEDV` is a historical median home value in thousands of US dollars, not today's market price. The classic Boston Housing dataset has known limitations. This is an educational exercise, not a real-world valuation, lending, or policy tool.
 
 ## Dataset
+- Source: CSV supplied in this conversation for the ShadowFox task.
+- Records used: 506
+- Input features: 13
+- Target: `MEDV`
+- Split: 80% training / 20% testing (`random_state=42`).
+- The uploaded CSV begins with a metadata row (`506, 13`); the project reads the following row as the column header and stores the normalized CSV in `data/`.
 
-| Property | Value |
-|---|---|
-| Source | `sklearn.datasets.load_digits()` |
-| Total Samples | 1,797 |
-| Image Resolution | 8 × 8 pixels |
-| Feature Dimensions | 64 (flattened pixel values) |
-| Number of Classes | 10 (digits 0–9) |
-| Pixel Value Range | 0–16 (integer grayscale) |
-| Train / Test Split | 80 % / 20 % (stratified) |
+## Models and test results
+Models are ranked by RMSE (lower is better).
 
-The dataset is a preprocessed subset of the NIST handwritten digit database, included directly in Scikit-learn — no download required.
+| Model | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| Gradient Boosting | 1.912 | 2.492 | 0.915 |
+| Decision Tree | 2.308 | 2.925 | 0.883 |
+| Random Forest | 2.120 | 3.159 | 0.864 |
+| Linear Regression | 3.189 | 4.929 | 0.669 |
 
----
+**Selected model:** Gradient Boosting
 
-## Technologies Used
+## Structure
+- `data/` — normalized supplied dataset
+- `notebooks/` — executed Jupyter notebook
+- `results/` — saved charts and model comparison
+- `models/` — saved best model
+- `requirements.txt` — dependencies
+- `.gitignore` — excludes virtual environments and generated Python files
 
-| Library | Version | Purpose |
-|---|---|---|
-| Python | 3.12 | Core language |
-| NumPy | ≥ 1.24 | Numerical arrays |
-| Pandas | ≥ 2.0 | Tabular data inspection |
-| Matplotlib | ≥ 3.7 | Static plots |
-| Seaborn | ≥ 0.12 | Statistical heatmaps |
-| Scikit-learn | ≥ 1.3 | ML algorithms & metrics |
-| Jupyter Notebook | ≥ 7.0 | Interactive development |
-
----
-
-## ML Workflow
-
+## Run on Windows
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+jupyter notebook notebooks/Boston_House_Price_Prediction.ipynb
 ```
-Load Dataset → Explore & Visualize → Preprocess (Flatten + Normalize + Split)
-     → Train SVM → Evaluate (Accuracy / F1 / Confusion Matrix)
-     → Visualize Results → Predict on New Samples → Conclusion
-```
+Then choose **Kernel → Restart & Run All**.
 
-Each stage is implemented in a separate section of the notebook with Markdown explanations.
+## Technologies
+Python, Pandas, NumPy, Matplotlib, Scikit-learn, Jupyter, Joblib.
 
----
+## Reproducibility
+The split and model random states are fixed. README scores were computed using the supplied CSV and the model configurations in the notebook. Results may change if the dataset or configuration changes.
 
-## Model Explanation
 
-**Algorithm:** Support Vector Machine (SVC)  
-**Kernel:** RBF (Radial Basis Function)
+# Car Selling Price Prediction
 
-The RBF kernel projects data into a higher-dimensional space so that a linear decision boundary (hyperplane) can separate the 10 digit classes. SVMs maximize the **margin** between classes, making them robust even on small datasets.
+A Machine Learning project that predicts the **selling price of a used car** based on features like manufacture year, present price, kilometers driven, fuel type, transmission, and more.
 
-| Parameter | Value | Reason |
-|---|---|---|
-| `kernel` | `'rbf'` | Handles non-linear class boundaries |
-| `C` | `10` | Moderate regularization (avoids both under- and over-fitting) |
-| `gamma` | `'scale'` | Auto-scaled to 1/(n_features × variance) |
-| `probability` | `True` | Enables confidence scores |
-
----
-
-## Evaluation Metrics
-
-| Metric | Description |
-|---|---|
-| **Accuracy** | Fraction of all test samples classified correctly |
-| **Precision** | Of all predicted positives, how many were truly positive |
-| **Recall** | Of all actual positives, how many were correctly detected |
-| **F1-Score** | Harmonic mean of Precision and Recall |
-| **Confusion Matrix** | Full 10×10 matrix of predicted vs actual classes |
+Built as part of the **ShadowFox Machine Learning Internship** (Intermediate Level Task).
 
 ---
 
 ## Project Structure
 
 ```
-ShadowFox/
+Car_Selling_Price_Prediction/
+│
+├── data/
+│   └── car.csv                      # Dataset (301 car listings)
 │
 ├── notebooks/
-│   └── Handwritten_Digit_Recognition.ipynb   ← Main notebook
+│   ├── Car_Price_Analysis.ipynb     # Main analysis notebook
+│   └── analysis_runner.py           # Script version (generates all artifacts)
+│
+├── models/
+│   ├── best_model_pipeline.joblib   # Saved best ML pipeline (Linear Regression)
+│   └── feature_meta.joblib          # Feature names and model metadata
 │
 ├── results/
-│   ├── 01_sample_digit_images.png
-│   ├── 02_class_distribution.png
-│   ├── 03_confusion_matrix.png
-│   ├── 04_per_class_metrics.png
-│   ├── 05_actual_vs_predicted.png
-│   └── 06_misclassified_samples.png
+│   ├── 01_selling_price_distribution.png
+│   ├── 02_correlation_heatmap.png
+│   ├── 03_present_vs_selling_price.png
+│   ├── 04_price_by_fuel_type.png
+│   ├── 05_price_by_transmission.png
+│   ├── 06_year_vs_price.png
+│   ├── 07_kms_driven_vs_price.png
+│   ├── 08_seller_type_distribution.png
+│   ├── 09_model_comparison_metrics.png
+│   ├── 10_r2_comparison.png
+│   ├── 11_actual_vs_predicted.png
+│   ├── 12_residual_plots.png
+│   ├── 13_feature_importances.png
+│   └── model_metrics.csv            # Metrics for all three
+├── screenshots/
+│   └── app_prediction.png 
 │
-├── README.md
-├── requirements.txt
-└── .gitignore
+├── app.py                           # Streamlit web application
+├── requirements.txt                 # Python dependencies
+└── README.md                        # This file
 ```
 
 ---
 
-## Installation & Setup
+## Dataset
 
-### 1. Clone or download the repository
+**File:** `data/car.csv`
+**Source:** Used car sales dataset (original source not independently verified)
+**Rows:** 301 (299 after removing 2 duplicates)
+**Target:** `Selling_Price` (price values as recorded in the dataset; currency units should be confirmed from the original source)
+
+| Column | Type | Description |
+|---|---|---|
+| Car_Name | str | Name of the car model |
+| Year | int | Year of manufacture (2003 – 2018) |
+| Selling_Price | float | **Target** — price the car was sold for (unit unverified) |
+| Present_Price | float | Current ex-showroom price of the car (unit unverified) |
+| Kms_Driven | int | Total kilometers driven |
+| Fuel_Type | str | Petrol / Diesel / CNG |
+| Seller_Type | str | Dealer / Individual |
+| Transmission | str | Manual / Automatic |
+| Owner | int | Number of previous owners (0, 1, 3) |
+
+---
+
+## Feature Engineering
+
+No `Car_Age` column is computed. The dataset's collection/reference year is not documented,
+so computing `Car_Age = reference_year - Year` would introduce an arbitrary numerical bias.
+The raw `Year` column is used directly as a numeric feature — it encodes the same information
+without any unverified assumption.
+
+**`Car_Name`** is dropped — there are too many unique values (highly cardinal) without useful
+grouping that generalises across the dataset.
+
+**Features passed to the model:**
+
+| Feature | Type | Notes |
+|---|---|---|
+| `Year` | numeric | Year of manufacture |
+| `Present_Price` | numeric | Current ex-showroom price (unit unverified) |
+| `Kms_Driven` | numeric | Total kilometers driven |
+| `Owner` | numeric | Number of previous owners |
+| `Fuel_Type` | categorical | One-hot encoded |
+| `Seller_Type` | categorical | One-hot encoded |
+| `Transmission` | categorical | One-hot encoded |
+
+---
+
+## Models Trained
+
+All three models are trained on the same 80/20 split (`random_state=42`).
+Preprocessing (StandardScaler + OneHotEncoder) is fitted only on training data.
+
+| Model | MAE | MSE | RMSE | R² |
+|---|---|---|---|---|
+| **Linear Regression** ✓ | 1.4729 | 6.3708 | 2.5240 | **0.7528** |
+| Decision Tree | 1.4147 | 10.2257 | 3.1978 | 0.6032 |
+| Random Forest | 1.5640 | 14.5151 | 3.8099 | 0.4368 |
+
+**Best Model: Linear Regression** (R² = 0.7528)
+
+> Linear Regression achieved the best overall performance on the test set based on RMSE and R².
+>
+> - The dataset contains 299 records after duplicate removal.
+> - `Present_Price` shows a strong relationship with `Selling_Price`.
+> - The Decision Tree achieved a lower MAE, while Linear Regression achieved better RMSE and R².
+> - Model performance may vary with different data splits and hyperparameter settings.
+
+---
+
+## Evaluation Metrics Explained
+
+| Metric | What it measures |
+|---|---|
+| **MAE** (Mean Absolute Error) | Average absolute prediction error in the target's recorded units — lower is better |
+| **MSE** (Mean Squared Error) | Average squared prediction error — lower is better |
+| **RMSE** (Root Mean Squared Error) | Prediction error in the same scale as the target — lower is better |
+| **R²** (R-squared) | Fraction of variance in Selling_Price explained by the model — closer to 1.0 is better |
+
+---
+
+## Key Findings
+
+- `Present_Price` is the **strongest predictor** of selling price (highest correlation and feature importance).
+- **Diesel cars** tend to fetch higher selling prices than Petrol cars.
+- **Automatic transmission** cars generally sell at a premium.
+- **Newer cars** (higher `Year`) command higher resale values.
+- Most cars in the dataset are **first-owner** (Owner = 0), which tend to have higher resale values.
+
+---
+
+## Setup and Usage
+
+### 1. Create and activate virtual environment (Python 3.12.10)
 
 ```bash
-git clone <your-repo-url>
-cd shadowfox
-```
-
-### 2. Create and activate a virtual environment (recommended)
-
-```bash
-# Windows
 python -m venv .venv
-.venv\Scripts\activate
-
-# macOS / Linux
-python3 -m venv .venv
-source .venv/bin/activate
+.venv\Scripts\activate      # Windows
+source .venv/bin/activate   # macOS/Linux
 ```
 
-### 3. Install dependencies
+### 2. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Launch Jupyter Notebook
+### 3. Run the analysis
 
+**Option A — Python script (generates all artifacts):**
 ```bash
-jupyter notebook notebooks/Handwritten_Digit_Recognition.ipynb
+python notebooks/analysis_runner.py
 ```
 
-Or open the entire server:
-
+**Option B — Jupyter Notebook (interactive):**
 ```bash
-jupyter notebook
+jupyter lab
+# Open notebooks/Car_Price_Analysis.ipynb
+# The notebook auto-detects the project root whether Jupyter is launched from
+# the project root or from the notebooks/ directory.
 ```
 
-Then navigate to `notebooks/Handwritten_Digit_Recognition.ipynb` in the browser.
+### 4. Launch the Streamlit app
 
-### 5. Run all cells
+```bash
+streamlit run app.py
+```
 
-Inside the notebook, use **Kernel → Restart & Run All** to execute every cell from top to bottom.
-
----
-
-## Results
-
-> The figures below are the **recorded results** from the experiment (SVM RBF kernel, `C=10`, `gamma='scale'`,
-> 80/20 stratified split, `random_state=42`).
-> Re-running the notebook will reproduce these numbers exactly.
-> Results may differ if the model configuration or data split is changed.
-
-| Metric | Score |
-|---|---|
-| **Test Accuracy** | **98.06 %** |
-| **Weighted Precision** | **98.10 %** |
-| **Weighted Recall** | **98.06 %** |
-| **Weighted F1-Score** | **98.05 %** |
-| Test samples | 360 |
-| Correct predictions | 353 |
-| Incorrect predictions | 7 |
-
-All evaluation plots are automatically saved to the `results/` directory.
+The app opens at `http://localhost:8501`. Enter car details and click **Predict Selling Price**.
 
 ---
 
-## Limitations
+## Technology Stack
 
-- Dataset contains only 1,797 samples; real-world handwriting varies far more.
-- Low image resolution (8×8) loses fine-grained stroke details.
-- No data augmentation — model may struggle with rotated or noisy inputs.
-- SVMs do not scale well beyond ~100k samples.
-
-## Suggested Improvements
-
-- Train on the full **MNIST** dataset (60,000 images, 28×28 pixels).
-- Apply **data augmentation** (rotation, noise, scaling).
-- Tune `C` and `gamma` via **GridSearchCV**.
-- Use **PCA** for dimensionality reduction before SVM.
-- Experiment with a **Convolutional Neural Network (CNN)** for higher accuracy.
+- **Python 3.12.10**
+- **Pandas** — data loading and manipulation
+- **NumPy** — numerical operations
+- **Matplotlib / Seaborn** — data visualizations
+- **Scikit-learn** — ML models, preprocessing pipelines, evaluation metrics
+- **Joblib** — model serialization
+- **Streamlit** — interactive web application
+- **JupyterLab** — interactive notebook environment
 
 ---
 
-*ShadowFox Machine Learning Internship — Beginner Task*
+## Author
+
+ShadowFox Machine Learning Internship  
+Intermediate Level Project — Car Selling Price Prediction
